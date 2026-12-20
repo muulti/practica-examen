@@ -1,0 +1,9 @@
+FROM python:slim
+
+WORKDIR /code
+
+COPY wallet.py .
+
+COPY test.py .
+
+CMD ["flask", "run"]

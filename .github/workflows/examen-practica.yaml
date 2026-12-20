@@ -1,0 +1,26 @@
+name: examen workflow
+
+on:
+  push:
+    branches:
+      - nueva-caracteristica
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: 'write'
+      contents: 'read'
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup python AND test code
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+        run: |
+          pip install pytest
+          pytest test.py
