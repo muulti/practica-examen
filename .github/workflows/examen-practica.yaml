@@ -17,10 +17,12 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Setup python AND test code
+      - name: Setup python
         uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+
+      - name: Test code
         run: |
           pip install pytest
           pytest test.py
